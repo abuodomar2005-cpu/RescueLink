@@ -95,17 +95,16 @@ public class InventoryManager {
     // ---------- العرض: O(c × i) ----------
 
     public void displayWarehouse() {
-        System.out.println("--- Central Warehouse ---");
-        for (int i = 0; i < itemNames.length; i++) {
-            System.out.printf("%-12s %d%n", itemNames[i], warehouse[i]);
+        for (int i = 0; i < itemCount; i++) {
+            System.out.printf("%-12s %-10s %d%n", itemNames[i], itemCategories[i], warehouse[i]);
         }
     }
 
     public void displayCenters() {
         System.out.println("--- Stock per Relief Center ---");
         System.out.printf("%-16s", "");
-        for (String item : itemNames) {
-            System.out.printf("%-10s", item);
+        for (int i = 0; i < itemCount; i++) {
+            System.out.printf("%-10s", itemNames[i]);
         }
         System.out.println();
         for (int c = 0; c < centerNames.length; c++) {
